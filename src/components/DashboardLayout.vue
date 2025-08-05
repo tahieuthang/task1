@@ -21,9 +21,7 @@
     />
     <div v-if="isOpenModal" class="modal-wrapper">
       <div class="overplay" @click="closeModal"></div>
-      <div class="modal">
-        <FormModal :data="dataService" :isCreate="isCreateMode" @update="getDataServices"/>
-      </div>
+      <FormModal :data="dataService" :isCreate="isCreateMode" @update="getDataServices" class="modal"/>
     </div>
   </div>
 </template>
@@ -123,8 +121,7 @@ onMounted(() => {
 }
 
 .modal {
-  position: fixed;
-  z-index: 1000;
+  z-index: 1001;
   background-color: white;
   border-radius: 8px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);

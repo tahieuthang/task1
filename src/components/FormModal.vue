@@ -45,15 +45,17 @@
       </div>
     </a-form-item>
 
-    <a-form-item name="collect" label="Collect">
-      <div v-if="modeEdit">
-        <a-input v-model:value="formData.collect.value" @input="(e) => validateNumber(e, 'collect')"/>
-        <a-select v-model:value="formData.collect.unit" :options="times" />
-      </div>
-      <div v-else>
-        {{ formData.collect.value + ' ' + formData.collect.unit }}
-      </div>
-    </a-form-item>
+    <div class="input-group">
+      <a-form-item label="Collect" style="flex: 1">
+        <a-input v-if="modeEdit" v-model:value="formData.collect.value" @input="(e) => validateNumber(e, 'collect')"/>
+        <span v-else>{{ formData.collect.value }}</span>
+      </a-form-item>
+
+      <a-form-item label=" " style="width: 120px">
+        <a-select v-if="modeEdit" v-model:value="formData.collect.unit" :options="times"/>
+        <span v-else>{{ formData.collect.unit }}</span>
+      </a-form-item>
+    </div>
 
     <a-form-item name="trigger" label="Trigger">
       <div v-if="modeEdit">
@@ -73,18 +75,21 @@
       </div>
     </a-form-item>
 
-    <a-form-item name="duration" label="Duration">
-      <div v-if="modeEdit">
-        <a-input v-model:value="formData.duration.value" @input="(e) => validateNumber(e, 'duration')" />
-        <a-select v-model:value="formData.duration.unit" :options="times" />
-      </div>
-      <div v-else>
-        {{ formData.duration.value + ' ' + formData.duration.unit }}
-      </div>
-    </a-form-item>
+    <div class="input-group">
+      <a-form-item label="Duration" style="flex: 1">
+        <a-input v-if="modeEdit" v-model:value="formData.duration.value" @input="(e) => validateNumber(e, 'duration')"/>
+        <span v-else>{{ formData.duration.value }}</span>
+      </a-form-item>
+
+      <a-form-item label=" " style="width: 120px">
+        <a-select v-if="modeEdit" v-model:value="formData.duration.unit" :options="times"/>
+        <span v-else>{{ formData.duration.unit }}</span>
+      </a-form-item>
+    </div>
+
 
     <a-form-item name="threshold" label="Threshold">
-      <div v-if="modeEdit">
+      <div v-if="modeEdit" class="input-group">
         <a-input v-model:value="formData.threshold" @input="(e) => validateNumber(e, 'threshold')" />
         <span>ms</span>
       </div>
@@ -122,6 +127,9 @@ const props = defineProps({
   isCreate: {
     type: Boolean,
   }
+})
+defineOptions({
+  inheritAttrs: true
 })
 
 const stores = useCounterStore()
